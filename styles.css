@@ -1,0 +1,243 @@
+:root {
+  color-scheme: dark;
+  --bg: #050807;
+  --grid: rgba(93, 255, 181, 0.055);
+  --panel: rgba(4, 10, 9, 0.84);
+  --panel-border: rgba(106, 255, 191, 0.18);
+  --text: #e9fff5;
+  --muted: #82a99a;
+  --red: #ff3048;
+  --white: #f7fff9;
+  --green: #42ff9c;
+  --paper: #15120f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 48, 72, 0.08), transparent 32%, rgba(66, 255, 156, 0.035)),
+    var(--bg);
+  background-size: 36px 36px, 36px 36px, 100% 100%, auto;
+}
+
+#map {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#map:active {
+  cursor: grabbing;
+}
+
+.panel {
+  position: absolute;
+  z-index: 2;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(12px);
+}
+
+.stats-panel {
+  top: 18px;
+  left: 18px;
+  display: grid;
+  grid-template-columns: 42px minmax(250px, 380px);
+  align-items: center;
+  gap: 14px;
+  padding: 13px 15px;
+}
+
+.receiver {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(66, 255, 156, 0.44);
+  border-radius: 50%;
+  background: rgba(66, 255, 156, 0.08);
+}
+
+.receiver span {
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 18px var(--green);
+}
+
+.receiver.receiving {
+  animation: receivePulse 0.8s ease-out;
+}
+
+.receiver.receiving::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 1px solid var(--green);
+  border-radius: 50%;
+  animation: ring 0.8s ease-out;
+}
+
+@keyframes receivePulse {
+  0% { transform: scale(0.92); }
+  45% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes ring {
+  from { opacity: 0.9; transform: scale(0.7); }
+  to { opacity: 0; transform: scale(1.45); }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stats strong {
+  display: block;
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.stats span {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.inspector {
+  left: 18px;
+  bottom: 134px;
+  width: min(410px, calc(100vw - 36px));
+  padding: 12px 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.inspector strong {
+  color: var(--text);
+}
+
+.chart-panel {
+  top: 18px;
+  right: 18px;
+  width: min(410px, calc(100vw - 36px));
+  padding: 12px;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+#chart {
+  display: block;
+  width: 100%;
+  height: 160px;
+}
+
+.controls {
+  right: 18px;
+  bottom: 18px;
+  left: 18px;
+  display: grid;
+  grid-template-columns: minmax(250px, auto) 1fr minmax(150px, 220px) minmax(150px, 220px);
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+}
+
+.control-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+button {
+  height: 34px;
+  padding: 0 12px;
+  color: var(--text);
+  background: rgba(66, 255, 156, 0.07);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: rgba(255, 48, 72, 0.72);
+  color: #fff4f5;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--red);
+}
+
+@media (max-width: 900px) {
+  .stats-panel {
+    right: 18px;
+    grid-template-columns: 36px 1fr;
+  }
+
+  .chart-panel {
+    display: none;
+  }
+
+  .inspector {
+    display: none;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+}

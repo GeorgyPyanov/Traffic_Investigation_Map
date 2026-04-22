@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Traffic Investigation Map</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <canvas id="map"></canvas>
+
+      <section class="panel stats-panel" aria-label="Traffic summary">
+        <div class="receiver" id="receiverIcon" title="Receiving traffic">
+          <span></span>
+        </div>
+        <div class="stats" id="stats">
+          <div><strong>0</strong><span>packages</span></div>
+          <div><strong>0</strong><span>suspicious</span></div>
+          <div><strong>0</strong><span>normal</span></div>
+        </div>
+      </section>
+
+      <section class="panel inspector" id="inspector" aria-label="Selected package">
+        Waiting for packets...
+      </section>
+
+      <section class="panel chart-panel" aria-label="Traffic chart">
+        <div class="panel-title">
+          <span>Packet activity</span>
+          <button id="chartModeButton" type="button">Normal</button>
+        </div>
+        <canvas id="chart"></canvas>
+      </section>
+
+      <section class="panel controls" aria-label="Timeline controls">
+        <div class="control-row">
+          <button id="playButton" type="button">Pause</button>
+          <button id="allButton" type="button">All time</button>
+          <button id="focusButton" type="button">Suspicious only</button>
+        </div>
+        <label class="timeline-label">
+          <span id="timeLabel">Waiting for timeline...</span>
+          <input id="timeRange" type="range" min="0" max="100" value="100">
+        </label>
+        <label class="window-label">
+          Window
+          <input id="windowRange" type="range" min="10" max="600" value="120">
+        </label>
+        <label class="speed-label">
+          Speed <span id="speedLabel">12x</span>
+          <input id="speedRange" type="range" min="1" max="80" value="12">
+        </label>
+      </section>
+    </main>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three.module.js"
+        }
+      }
+    </script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

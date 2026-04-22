@@ -1,0 +1,15 @@
+services:
+  server:
+    build: .
+    environment:
+      PYTHONUNBUFFERED: "1"
+    ports:
+      - "5000:5000"
+
+  sender:
+    build: .
+    environment:
+      PYTHONUNBUFFERED: "1"
+    depends_on:
+      - server
+    command: ["python", "sender.py", "--server", "http://server:5000", "--speed", "60", "--max-wait", "1"]
